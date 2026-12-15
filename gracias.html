@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>¡Solicitud recibida! | Multiservicios Emmanuel</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#273797;--azul-claro:#e9ecfb;--carbon:#1b1d22;--gris-2:#5d6270;--gris-claro:#f3f4f7;--wa:#1fae55}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--carbon);background:linear-gradient(160deg,#171a21,#141a3d);min-height:100vh;display:grid;place-items:center;padding:24px}
+.caja{background:#fff;border-radius:24px;max-width:600px;width:100%;padding:40px;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
+img{height:64px;margin:0 auto 18px;display:block}
+h1{font-family:Archivo,sans-serif;font-size:32px;margin:0 0 8px}
+.folio{display:inline-block;background:var(--carbon);color:#fff;font-family:Archivo,sans-serif;padding:6px 14px;border-radius:8px;margin:8px 0 18px}
+p{color:var(--gris-2)}
+.btn{display:inline-flex;gap:10px;align-items:center;justify-content:center;border-radius:999px;padding:15px 26px;font-weight:700;text-decoration:none;color:#fff;background:var(--wa);margin:8px 0}
+.pasos{text-align:left;display:grid;gap:10px;margin-top:24px}
+.pasos div{display:flex;gap:12px;background:var(--gris-claro);border-radius:12px;padding:14px}
+.pasos b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--azul);color:#fff;display:grid;place-items:center}
+a.sec{color:var(--azul);font-weight:600}
+</style>
+</head>
+<body>
+<main class="caja">
+  <img src="assets/logo.png" alt="Multiservicios Emmanuel">
+  <h1 id="titulo">¡Recibimos tu solicitud!</h1>
+  <div class="folio" id="folio"></div>
+  <p>Te contactaremos el mismo día hábil. Si nos mandas fotos del lugar, la cotización sale más rápida y precisa.</p>
+  <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar fotos por WhatsApp</a>
+  <div class="pasos">
+    <div><b>1</b><span><strong>Envíanos fotos</strong> del lugar por WhatsApp.</span></div>
+    <div><b>2</b><span><strong>Revisamos tu caso</strong> y, si hace falta, coordinamos una visita técnica.</span></div>
+    <div><b>3</b><span><strong>Recibes tu cotización</strong> detallada por escrito.</span></div>
+  </div>
+  <p style="margin-top:24px"><a class="sec" href="https://www.instagram.com/mult.emmanuel/" target="_blank" rel="noopener">Mira nuestros trabajos en Instagram</a> · <a class="sec" href="index.html">Volver al sitio</a></p>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const WHATSAPP = "56977080686";
+  if (q.get("n")) document.getElementById("titulo").textContent = `¡Listo, ${q.get("n")}! Recibimos tu solicitud.`;
+  document.getElementById("folio").textContent = q.get("id") ? "Folio " + q.get("id") : "Solicitud enviada";
+  document.getElementById("wa").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(q.get("wa") || "Hola 👋 Acabo de pedir una cotización en su web.")}`;
+  // Aquí se mide la conversión (Google Ads / Meta) por URL: /gracias.html
+  window.dataLayer = window.dataLayer || []; dataLayer.push({ event: "pagina_gracias", id: q.get("id") });
+</script>
+</body>
+</html>
